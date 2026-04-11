@@ -25,3 +25,29 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* Experience section: guaranteed two-column layout */
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.experience-right {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+@media (max-width: 768px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .experience-right {
+    position: static;
+  }
+}

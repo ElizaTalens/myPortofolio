@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-// Konfigurasi font lokal sesuai dengan folder dan file milikmu
 const aeonik = localFont({
   src: [
     {

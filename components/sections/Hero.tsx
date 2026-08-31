@@ -10,6 +10,19 @@ export default function Hero() {
       {/* Background Radial Highlight (Versi warna terang dari #7B7B7B) */}
       <div className="absolute top-[0%] left-1/2 -translate-x-1/2 w-[80%] h-[500px] bg-[#626262] opacity-[0.25] blur-[120px] rounded-[100%] pointer-events-none"></div>
 
+      {/* Blurred Avatar Photo Behind Text */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[55%] w-[300px] h-[300px] md:w-[400px] md:h-[400px] lg:w-[480px] lg:h-[480px] pointer-events-none z-[1]">
+        <img
+          src="/eliza-avatar.jpg"
+          alt=""
+          className="w-full h-full object-cover object-top rounded-full opacity-[0.18] blur-[2px] select-none"
+          style={{
+            maskImage: "radial-gradient(circle at 50% 45%, black 35%, transparent 70%)",
+            WebkitMaskImage: "radial-gradient(circle at 50% 45%, black 35%, transparent 70%)"
+          }}
+        />
+      </div>
+
       {/* Floating Social Icons (Kanan) */}
       <motion.div
         variants={staggerContainer}
@@ -55,17 +68,7 @@ export default function Hero() {
         animate="visible"
         className="max-w-4xl text-center relative z-10 w-full"
       >
-        {/* Angka statistik di atas judul, seperti di referensi */}
-        <motion.div variants={fadeUp} className="flex justify-center gap-12 mb-12">
-          <div className="flex flex-col items-center">
-            <span className="text-3xl font-light text-primary">+4</span>
-            <span className="text-xs text-secondary mt-1 uppercase tracking-widest">Projects</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <span className="text-3xl font-light text-primary">UI/UX</span>
-            <span className="text-xs text-secondary mt-1 uppercase tracking-widest">& Frontend</span>
-          </div>
-        </motion.div>
+
 
         {/* Teks Hello yang sangat besar */}
         <motion.h1 variants={fadeUp} className="text-7xl md:text-[150px] font-light tracking-tighter text-primary leading-none mb-6">

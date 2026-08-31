@@ -14,6 +14,7 @@ const navLinks = [
   { name: "About", href: "#about" },
   { name: "Projects", href: "#projects" },
   { name: "Experience", href: "#experience" },
+  { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -117,7 +118,9 @@ export default function Navbar() {
         {/* Tombol Resume yang mencolok */}
         <div className="hidden md:block pl-2 pr-1">
           <a
-            href="#"
+            href="/CV_Eliza.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-5 py-2.5 bg-primary text-white text-xs font-medium tracking-wide rounded-full hover:bg-primary/90 transition-all hover:scale-105 active:scale-95 block"
           >
             Resume

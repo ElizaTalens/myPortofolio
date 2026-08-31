@@ -92,22 +92,42 @@ export default function Projects() {
                             </div>
 
                             {/* Right Content (Mockup Layout) */}
-                            <div className="w-full md:w-[55%] relative min-h-[250px] md:min-h-full flex items-end justify-end pl-8 md:pl-0 pt-8 md:pt-12 overflow-hidden z-10 pointer-events-none">
+                            <div 
+                                className="w-full md:w-[55%] relative min-h-[250px] md:min-h-full flex items-center justify-center p-6 md:p-8 z-10 pointer-events-none overflow-hidden group-hover:overflow-visible"
+                                style={{ perspective: "1200px" }}
+                            >
+                                {/* Glow behind mockup on hover */}
+                                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-white/10 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000 mix-blend-screen pointer-events-none"></div>
+
                                 <motion.div
-                                    className="relative w-full h-[90%] md:h-[85%] bg-[#1a1a1a] rounded-tl-xl border-t border-l border-zinc-700/60 shadow-2xl ml-auto group-hover:-translate-y-2 group-hover:-translate-x-2 transition-transform duration-700 ease-out flex flex-col"
+                                    className="relative w-full max-w-[95%] aspect-[4/3] md:aspect-[16/10] bg-[#0a0a0a] rounded-xl border border-white/10 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.5)] transition-all duration-700 ease-out flex flex-col overflow-hidden group-hover:-translate-y-2 group-hover:scale-[1.05] origin-center"
                                 >
-                                    {/* Mockup Header line */}
-                                    <div className="w-full h-6 border-b border-zinc-700/50 rounded-tl-xl flex items-center px-3 gap-1.5 shrink-0 bg-gradient-to-r from-zinc-800 to-[#1a1a1a]">
-                                        <div className="w-2 h-2 rounded-full bg-[#ff5f56]"></div>
-                                        <div className="w-2 h-2 rounded-full bg-[#ffbd2e]"></div>
-                                        <div className="w-2 h-2 rounded-full bg-[#27c93f]"></div>
+                                    {/* Mockup Header line - Sleek Browser Window */}
+                                    <div className="w-full h-10 border-b border-white/5 bg-[#141414]/90 backdrop-blur-sm flex items-center px-4 justify-between shrink-0 relative z-20">
+                                        {/* Mac Window Controls */}
+                                        <div className="flex gap-2">
+                                            <div className="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#ff5f56]/50 shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"></div>
+                                            <div className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#ffbd2e]/50 shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"></div>
+                                            <div className="w-3 h-3 rounded-full bg-[#27c93f] border border-[#27c93f]/50 shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"></div>
+                                        </div>
+                                        
+                                        {/* Browser Address Bar Dummy */}
+                                        <div className="hidden md:flex flex-1 max-w-[200px] h-5 bg-white/5 border border-white/5 rounded-full mx-4 items-center justify-center">
+                                            <div className="w-12 h-1 bg-white/10 rounded-full"></div>
+                                        </div>
+                                        
+                                        <div className="w-12 hidden md:block"></div> {/* Spacer to keep center balanced */}
                                     </div>
+                                    
                                     {/* Image Container */}
-                                    <div className="flex-1 overflow-hidden relative bg-zinc-900 border-l border-black/50">
+                                    <div className="flex-1 relative bg-black group/image">
+                                        {/* Vignette Overlay */}
+                                        <div className="absolute inset-0 shadow-[inset_0_0_30px_rgba(0,0,0,0.5)] z-10 pointer-events-none"></div>
+                                        
                                         <img
                                             src={project.image}
                                             alt={project.title}
-                                            className="w-full h-full object-cover object-left-top opacity-90 group-hover:opacity-100 transition-opacity duration-500 hover:scale-105"
+                                            className="w-full h-full object-cover object-left-top opacity-70 group-hover:opacity-100 transition-all duration-700 ease-out group-hover:scale-105"
                                         />
                                     </div>
                                 </motion.div>
@@ -159,18 +179,20 @@ export default function Projects() {
                                     </p>
                                 </motion.div>
 
-                                <motion.a
-                                    variants={popupContent}
-                                    href="#"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="flex items-center justify-center gap-2 px-6 py-3 bg-[#111] hover:bg-black text-white text-sm font-semibold rounded-full transition-colors shrink-0 outline-none shadow-lg"
-                                >
-                                    Visit Live Site
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-                                </motion.a>
+                                {selectedProject.liveUrl && (
+                                    <motion.a
+                                        variants={popupContent}
+                                        href={selectedProject.liveUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        whileHover={{ scale: 1.05 }}
+                                        whileTap={{ scale: 0.95 }}
+                                        className="flex items-center justify-center gap-2 px-6 py-3 bg-[#111] hover:bg-black text-white text-sm font-semibold rounded-full transition-colors shrink-0 outline-none shadow-lg"
+                                    >
+                                        Visit Live Site
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                                    </motion.a>
+                                )}
                             </motion.div>
 
                             <motion.hr
@@ -186,9 +208,13 @@ export default function Projects() {
                                 <motion.div variants={popupContent}>
                                     <h4 className="text-xs font-bold tracking-[0.2em] text-zinc-400 uppercase mb-4">Overview</h4>
                                     <p className="text-zinc-600 leading-relaxed text-sm">
-                                        {selectedProject.description}
-                                        <br /><br />
-                                        Dibangun dengan fokus pada antarmuka pengguna yang intuitif dan sistem yang terstruktur, proyek ini menyelesaikan tantangan utama dalam ruang lingkupnya dengan pendekatan modern dan best practice UI/UX.
+                                        {(selectedProject as any).overview || (
+                                            <>
+                                                {selectedProject.description}
+                                                <br /><br />
+                                                Dibangun dengan fokus pada antarmuka pengguna yang intuitif dan sistem yang terstruktur, proyek ini menyelesaikan tantangan utama dalam ruang lingkupnya dengan pendekatan modern dan best practice UI/UX.
+                                            </>
+                                        )}
                                     </p>
                                 </motion.div>
 
@@ -218,12 +244,14 @@ export default function Projects() {
                                             </div>
                                             Source Code
                                         </a>
-                                        <a href="#" className="flex items-center gap-3 text-sm font-medium text-zinc-500 hover:text-black transition-colors group">
-                                            <div className="p-2 rounded-full bg-zinc-50 group-hover:bg-zinc-100 transition-colors">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" x2="21" y1="14" y2="3" /></svg>
-                                            </div>
-                                            Live Demo
-                                        </a>
+                                        {selectedProject.liveUrl && (
+                                            <a href={selectedProject.liveUrl} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm font-medium text-zinc-500 hover:text-black transition-colors group">
+                                                <div className="p-2 rounded-full bg-zinc-50 group-hover:bg-zinc-100 transition-colors">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" x2="21" y1="14" y2="3" /></svg>
+                                                </div>
+                                                Live Demo
+                                            </a>
+                                        )}
                                     </div>
                                 </motion.div>
                             </motion.div>

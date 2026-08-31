@@ -4,12 +4,6 @@ import { motion, Variants } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { experiences } from "@/lib/data";
 
-const skillsData = [
-    { category: "Tech Skills", items: ["Python", "Pandas", "Data Analysis", "ML", "Laravel", "JavaScript", "TypeScript", "SQL"] },
-    { category: "Tools", items: ["VSCode", "MySQL", "Google Colab", "Git/Github", "Docker", "Tableau", "Figma", "Trello"] },
-    { category: "Soft Skills", items: ["Analytical Thinking", "Problem Solving", "Team Collaboration", "Communication", "Adaptability", "Project Management"] },
-    { category: "Languages", items: ["Bahasa Indonesia", "English"] }
-];
 
 // Timeline card entrance animation
 const cardVariant: Variants = {
@@ -29,20 +23,7 @@ const slideRight: Variants = {
     }
 };
 
-// Skill pill pop animation
-const skillPop: Variants = {
-    hidden: { opacity: 0, scale: 0.7 },
-    visible: {
-        opacity: 1, scale: 1,
-        transition: { type: "spring", stiffness: 300, damping: 15 }
-    }
-};
 
-// Stagger for skills
-const skillsStagger: Variants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.04, delayChildren: 0.2 } }
-};
 
 export default function Experience() {
     return (
@@ -57,14 +38,14 @@ export default function Experience() {
                     variants={staggerContainer}
                     className="mb-16"
                 >
-                    <motion.p variants={fadeUp} className="text-xs font-bold tracking-[0.25em] text-secondary/60 uppercase mb-4">
+                    <motion.p variants={fadeUp} className="font-semibold text-primary tracking-[0.25em] text-background uppercase mb-4">
                         Resume
                     </motion.p>
                     <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-primary mb-6 leading-tight">
                         <span className="text-secondary">Professional</span> <br className="hidden md:block" />Journey.
                     </motion.h2>
                     <motion.p variants={fadeUp} className="text-base md:text-lg text-secondary/80 font-medium leading-relaxed max-w-xl">
-                        Passionate about building digital products. Specializing in front-end development, UI/UX design, and creating high-performance web experiences.
+                        Passionate about AI development and data research. Specializing in machine learning models, dashboard development, and agile project coordination.
                     </motion.p>
                 </motion.div>
 
@@ -128,7 +109,7 @@ export default function Experience() {
                                             <span className="text-secondary/40">•</span>
                                             <span className="flex items-center gap-2">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-                                                Jakarta, Indonesia
+                                                {exp.location || "Jakarta, Indonesia"}
                                             </span>
                                         </div>
 
@@ -177,46 +158,12 @@ export default function Experience() {
                                 <h4 className="text-[17px] font-bold text-primary mb-1.5">Bachelor of Science in Informatics</h4>
                                 <p className="text-secondary text-[15px] font-medium mb-4">Diponegoro University</p>
                                 <p className="text-[11px] font-bold text-secondary/60 tracking-widest uppercase">
-                                    2023 - Present &nbsp;&nbsp;|&nbsp;&nbsp; <span className="text-primary">GPA: 3.65/4.0</span>
+                                    2023 - Present &nbsp;&nbsp;|&nbsp;&nbsp; <span className="text-primary">GPA: 3.69/4.0</span>
                                 </p>
                             </motion.div>
                         </motion.div>
 
-                        {/* Skills & Languages Section */}
-                        <motion.div variants={slideRight}>
-                            <h3 className="text-xl font-bold mb-6 flex items-center gap-3 text-primary">
-                                <span className="p-2 bg-primary/5 rounded-xl">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-secondary"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
-                                </span>
-                                Skills & Languages
-                            </h3>
-                            <div className="flex flex-col gap-6">
-                                {skillsData.map((group, gIdx) => (
-                                    <motion.div
-                                        key={gIdx}
-                                        variants={skillsStagger}
-                                        initial="hidden"
-                                        whileInView="visible"
-                                        viewport={{ once: true }}
-                                    >
-                                        <h4 className="text-xs font-bold text-secondary/50 uppercase tracking-[0.15em] mb-3">{group.category}</h4>
-                                        <div className="flex flex-wrap gap-2.5">
-                                            {group.items.map((skill, i) => (
-                                                <motion.span
-                                                    key={i}
-                                                    variants={skillPop}
-                                                    whileHover={{ y: -3, scale: 1.08, boxShadow: "0 8px 24px rgba(0,0,0,0.1)" }}
-                                                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                                                    className="px-4 py-2 bg-white text-secondary text-[12px] font-semibold rounded-full border border-primary/8 shadow-sm cursor-default hover:text-primary hover:border-primary/20 transition-colors duration-200"
-                                                >
-                                                    {skill}
-                                                </motion.span>
-                                            ))}
-                                        </div>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </motion.div>
+
 
                     </motion.div>
                 </div>
